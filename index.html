@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>BookNest | Private Seller Hub for Book Owners</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf7f2;
+      color: #1e2a2e;
+      line-height: 1.5;
+    }
+
+    /* Modern navbar with glass effect */
+    .navbar {
+      background: rgba(30, 44, 36, 0.96);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 1rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .logo h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6B3, #F3C26B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      color: #F3C26B;
+      background: none;
+      -webkit-background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links button, .auth-btn {
+      background: transparent;
+      border: none;
+      color: #fef0df;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links button:hover, .auth-btn:hover {
+      background: rgba(243, 194, 107, 0.2);
+      color: #f3c26b;
+      transform: translateY(-2px);
+    }
+
+    .user-greeting {
+      background: #f3c26b;
+      color: #2c3e2f;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      background: linear-gradient(115deg, #E9DFCF 0%, #DDD0BB 100%);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #2a3e2a;
+    }
+
+    /* Tabs - seller dashboard tab hidden from non-sellers */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 2px solid #e5d9cc;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 40px 40px 0 0;
+      transition: all 0.2s;
+      color: #6b5a4e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: white;
+      color: #2c3e2f;
+      border-bottom: 3px solid #f3c26b;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-content.active-tab {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Book Grid Modern */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .book-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid #efe3d5;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+    }
+    .book-img {
+      width: 100%;
+      height: 220px;
+      background: #ede3d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #b68b40;
+    }
+    .book-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .book-info {
+      padding: 1.2rem;
+    }
+    .book-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .book-author {
+      color: #a1825c;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .book-seller {
+      background: #f5efe7;
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      margin: 0.5rem 0;
+    }
+    .book-price {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #2c6e2f;
+      margin: 0.6rem 0;
+    }
+    .buy-btn {
+      background: #2c3e2f;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .buy-btn:hover {
+      background: #1f4a23;
+    }
+
+    /* Seller Panel - ONLY VISIBLE TO VENDORS */
+    .seller-panel {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.05);
+      border: 1px solid #efe2d2;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #3b2c21;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1.2rem;
+      border: 1.5px solid #e2d4c6;
+      background: #fefcf9;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #f3c26b;
+    }
+    .btn-primary {
+      background: #2c3e2f;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .delete-book-btn {
+      background: #b1624b;
+      color: white;
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .img-preview {
+      margin-top: 10px;
+      width: 80px;
+      height: 80px;
+      border-radius: 1rem;
+      background: #e9dfd1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #1e2c20;
+      color: #ddd0bb;
+      margin-top: 3rem;
+    }
+    @media (max-width: 700px) {
+      .navbar { flex-direction: column; padding: 1rem; }
+      .container { padding: 0 1rem; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <h2>📖 BookNest <span>Market</span></h2>
+    </div>
+    <div class="nav-links">
+      <button id="homeNavBtn"><i class="fas fa-book-open"></i> Bookstore</button>
+      <button id="vendorDashboardNavBtn"><i class="fas fa-store"></i> Owner's Hub</button>
+      <div id="authSection"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>📚 Only Book Owners Can List & Sell</h1>
+    <p>Secure vendor dashboard • Post your books • Manage inventory</p>
+  </div>
+
+  <div class="tabs" id="tabHeaders">
+    <button class="tab-btn active" data-tab="browseTab"><i class="fas fa-search"></i> Discover Books</button>
+    <button class="tab-btn" data-tab="sellTab" id="sellerTabBtn"><i class="fas fa-chalkboard-user"></i> My Shop Dashboard</button>
+  </div>
+
+  <div id="browseTab" class="tab-content active-tab">
+    <div class="books-grid" id="booksContainer">
+      <div class="book-card"><div class="book-info">📖 Loading treasures...</div></div>
+    </div>
+  </div>
+
+  <div id="sellTab" class="tab-content">
+    <div id="sellerArea"></div>
+  </div>
+</main>
+
+<footer>
+  <p>📖 BookNest — exclusive marketplace for verified book shop owners</p>
+  <p><i class="fas fa-shield-alt"></i> Only sellers can access the dashboard and post items</p>
+</footer>
+
+<script>
+  // ======================= DATA MODELS =======================
+  let users = [];              // { id, username, password, isVendor, myBooks[] }
+  let currentUserId = null;
+  let nextUserId = 1;
+  let allBooks = [];          // { id, title, author, price, description, sellerId, sellerName, imageDataURL }
+  let nextBookId = 100;
+
+  // ---------- LOCAL STORAGE HELPERS ----------
+  function saveToLocalStorage() {
+    localStorage.setItem('booknest_users', JSON.stringify(users));
+    localStorage.setItem('booknest_books', JSON.stringify(allBooks));
+    localStorage.setItem('booknest_nextUserId', nextUserId);
+    localStorage.setItem('booknest_nextBookId', nextBookId);
+    if(currentUserId) localStorage.setItem('booknest_currentUserId', currentUserId);
+    else localStorage.removeItem('booknest_currentUserId');
+  }
+
+  function loadFromLocalStorage() {
+    const storedUsers = localStorage.getItem('booknest_users');
+    const storedBooks = localStorage.getItem('booknest_books');
+    const storedNextUserId = localStorage.getItem('booknest_nextUserId');
+    const storedNextBookId = localStorage.getItem('booknest_nextBookId');
+    const storedCurrent = localStorage.getItem('booknest_currentUserId');
+    if(storedUsers) users = JSON.parse(storedUsers);
+    if(storedBooks) allBooks = JSON.parse(storedBooks);
+    if(storedNextUserId) nextUserId = parseInt(storedNextUserId);
+    if(storedNextBookId) nextBookId = parseInt(storedNextBookId);
+    if(storedCurrent) currentUserId = parseInt(storedCurrent);
+    else currentUserId = null;
+    if(users.length === 0) initDemoData();
+  }
+
+  function initDemoData() {
+    const demoOwner = { id: nextUserId++, username: "old_bookshelf", password: "owner123", isVendor: true, myBooks: [] };
+    users.push(demoOwner);
+    const bookA = {
+      id: nextBookId++, title: "The Hidden Pages", author: "Elena Rivers", price: 18.99,
+      description: "Rare first edition, beautifully preserved.",
+      sellerId: demoOwner.id, sellerName: "old_bookshelf", imageDataURL: ""
+    };
+    const bookB = {
+      id: nextBookId++, title: "Whispers in the Stacks", author: "Marcus Grey", price: 12.5,
+      description: "A mystery set in an antiquarian bookshop.",
+      sellerId: demoOwner.id, sellerName: "old_bookshelf", imageDataURL: ""
+    };
+    allBooks.push(bookA, bookB);
+    demoOwner.myBooks = [bookA.id, bookB.id];
+    saveToLocalStorage();
+  }
+
+  function getCurrentUser() { return currentUserId ? users.find(u => u.id === currentUserId) : null; }
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+
+  // ========== RENDER BOOKS (PUBLIC) ==========
+  function renderBooksGrid() {
+    const container = document.getElementById('booksContainer');
+    if(!container) return;
+    if(allBooks.length === 0) { container.innerHTML = `<div class="book-card"><div class="book-info">📭 No books listed yet. Only shop owners can post.</div></div>`; return; }
+    container.innerHTML = allBooks.map(book => {
+      const imageHtml = book.imageDataURL && book.imageDataURL.trim() !== "" 
+        ? `<img src="${book.imageDataURL}" alt="cover">` 
+        : `<i class="fas fa-book" style="font-size: 3rem; color: #b68b40;"></i>`;
+      return `
+        <div class="book-card">
+          <div class="book-img">${imageHtml}</div>
+          <div class="book-info">
+            <div class="book-title">${escapeHtml(book.title)}</div>
+            <div class="book-author">✍️ ${escapeHtml(book.author)}</div>
+            <div class="book-seller"><i class="fas fa-store"></i> ${escapeHtml(book.sellerName)}</div>
+            <div class="book-price">$${book.price.toFixed(2)}</div>
+            <button class="buy-btn" data-book-id="${book.id}"><i class="fas fa-shopping-cart"></i> Request Book</button>
+            <div style="font-size:0.7rem; margin-top:8px; color:#8b7355;">📘 ${escapeHtml(book.description?.substring(0,65) || '')}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.getAttribute('data-book-id'));
+        const book = allBooks.find(b=>b.id===id);
+        alert(`📬 "${book.title}" — request sent to seller (demo). The shop owner will contact you.`);
+      });
+    });
+  }
+
+  // ========== AUTH UI ==========
+  function renderAuthSection() {
+    const authDiv = document.getElementById('authSection');
+    if(!authDiv) return;
+    const user = getCurrentUser();
+    if(user) {
+      authDiv.innerHTML = `<div class="user-greeting"><i class="fas fa-crown"></i> ${escapeHtml(user.username)} (Shop Owner)</div><button id="logoutBtn" class="auth-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>`;
+      document.getElementById('logoutBtn')?.addEventListener('click', () => { currentUserId = null; saveToLocalStorage(); refreshUI(); });
+    } else {
+      authDiv.innerHTML = `<button id="showLoginBtn" class="auth-btn"><i class="fas fa-key"></i> Owner Login</button><button id="showRegisterBtn" class="auth-btn"><i class="fas fa-user-plus"></i> Register Shop</button>`;
+      document.getElementById('showLoginBtn')?.addEventListener('click', () => showAuthModal('login'));
+      document.getElementById('showRegisterBtn')?.addEventListener('click', () => showAuthModal('register'));
+    }
+  }
+
+  function showAuthModal(mode) {
+    const modalHtml = `
+      <div id="authModalOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2000;">
+        <div style="background:#fff;border-radius:2rem;padding:2rem;max-width:420px;width:90%;box-shadow:0 20px 35px rgba(0,0,0,0.2);">
+          <h3 style="margin-bottom:1rem;">${mode === 'login' ? '🔐 Book Owner Login' : '📝 Register Your Book Shop'}</h3>
+          ${mode === 'login' ? `
+            <div class="form-group"><label>Shop Username</label><input id="loginUsername" placeholder="e.g., old_bookshelf"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPassword"></div>
+            <button id="modalSubmitBtn" class="btn-primary" style="width:100%; justify-content:center;">Login as Owner</button>
+          ` : `
+            <div class="form-group"><label>Shop Name *</label><input id="regUsername" placeholder="Your bookshop username"></div>
+            <div class="form-group"><label>Password *</label><input type="password" id="regPassword"></div>
+            <div class="form-group"><label>Confirm Password</label><input type="password" id="regConfirm"></div>
+            <small style="display:block; margin-bottom:1rem;">✅ You will get access to the seller dashboard to post books.</small>
+            <button id="modalSubmitBtn" class="btn-primary" style="width:100%; justify-content:center;">Create Shop Account</button>
+          `}
+          <button id="closeModalBtn" style="margin-top:1.2rem; background:#e2d5c6; border:none; width:100%; padding:0.7rem; border-radius:2rem; cursor:pointer;">Cancel</button>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    const overlay = document.getElementById('authModalOverlay');
+    const closeModal = () => overlay.remove();
+    document.getElementById('closeModalBtn').onclick = closeModal;
+    overlay.onclick = (e) => { if(e.target === overlay) closeModal(); };
+    const submit = document.getElementById('modalSubmitBtn');
+    if(mode === 'login') {
+      submit.onclick = () => {
+        const uname = document.getElementById('loginUsername').value.trim();
+        const pwd = document.getElementById('loginPassword').value.trim();
+        const found = users.find(u => u.username === uname && u.password === pwd && u.isVendor === true);
+        if(found) { currentUserId = found.id; saveToLocalStorage(); closeModal(); refreshUI(); alert(`Welcome back ${found.username}, you can now manage your books.`); }
+        else alert('Invalid shop owner credentials. Demo: old_bookshelf / owner123');
+      };
+    } else {
+      submit.onclick = () => {
+        const uname = document.getElementById('regUsername').value.trim();
+        const pwd = document.getElementById('regPassword').value.trim();
+        const conf = document.getElementById('regConfirm').value.trim();
+        if(!uname || !pwd) { alert("Shop name and password required"); return; }
+        if(pwd !== conf) { alert("Passwords do not match"); return; }
+        if(users.find(u=>u.username===uname)) { alert("Shop name already exists"); return; }
+        const newOwner = { id: nextUserId++, username: uname, password: pwd, isVendor: true, myBooks: [] };
+        users.push(newOwner);
+        currentUserId = newOwner.id;
+        saveToLocalStorage();
+        closeModal();
+        refreshUI();
+        alert("🎉 Book shop created! You can now list books in the Owner's Hub.");
+      };
+    }
+  }
+
+  // ========== SELLER DASHBOARD (ONLY FOR VENDORS) ==========
+  function renderSellerDashboard() {
+    const sellerContainer = document.getElementById('sellerArea');
+    if(!sellerContainer) return;
+    const user = getCurrentUser();
+    // 🔐 CRITICAL: Only book shop owners can see the dashboard and post items
+    if(!user || !user.isVendor) {
+      sellerContainer.innerHTML = `
+        <div class="seller-panel" style="text-align:center;">
+          <i class="fas fa-lock" style="font-size:3rem; color:#b1624b;"></i>
+          <h3>🔒 Shop Owner Access Only</h3>
+          <p>This dashboard is exclusively for registered book shop owners.<br>Login or register to list your books and manage your inventory.</p>
+          <button id="ownerLoginBtn" class="btn-primary"><i class="fas fa-store"></i> Owner Login / Register</button>
+        </div>
+      `;
+      const ownerBtn = document.getElementById('ownerLoginBtn');
+      if(ownerBtn) ownerBtn.addEventListener('click', () => showAuthModal('login'));
+      return;
+    }
+
+    // Vendor specific content: add books + manage my books (with image upload)
+    const myBooks = allBooks.filter(b => b.sellerId === user.id);
+    const booksHtml = myBooks.map(book => `
+      <div style="background:#fef7ef; border-radius:1.3rem; padding:1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:12px; align-items:center;">
+          ${book.imageDataURL ? `<img src="${book.imageDataURL}" style="width:48px; height:48px; object-fit:cover; border-radius:12px;">` : `<i class="fas fa-book" style="font-size:2rem;"></i>`}
+          <div><strong>${escapeHtml(book.title)}</strong> — $${book.price} <br><span style="font-size:0.7rem;">by ${escapeHtml(book.author)}</span></div>
+        </div>
+        <button class="delete-book-btn" data-book-id="${book.id}"><i class="fas fa-trash-can"></i> Remove</button>
+      </div>
+    `).join('');
+    const emptyMsg = myBooks.length === 0 ? '<p style="padding:1rem;text-align:center;">📭 Your shop has no listings yet. Add your first book below.</p>' : '';
+
+    sellerContainer.innerHTML = `
+      <div class="seller-panel">
+        <h3><i class="fas fa-plus-circle"></i> 📖 Add New Book to Your Shop</h3>
+        <div class="form-group"><label>Book Title *</label><input id="newBookTitle" placeholder="e.g., The Folio Society Edition"></div>
+        <div class="form-group"><label>Author *</label><input id="newBookAuthor" placeholder="Full name"></div>
+        <div class="form-group"><label>Price ($) *</label><input type="number" step="0.01" id="newBookPrice" placeholder="24.99"></div>
+        <div class="form-group"><label>Description</label><textarea id="newBookDesc" rows="2" placeholder="Condition, special features..."></textarea></div>
+        <div class="form-group"><label>📸 Upload Book Cover (Image)</label><input type="file" id="bookImageFile" accept="image/jpeg,image/png,image/webp"></div>
+        <div id="imagePreviewArea" class="img-preview"></div>
+        <button id="addBookBtn" class="btn-primary"><i class="fas fa-cloud-upload-alt"></i> Publish to Marketplace</button>
+      </div>
+      <div class="seller-panel">
+        <h3><i class="fas fa-boxes"></i> Your Inventory (${myBooks.length} books)</h3>
+        ${emptyMsg}
+        <div id="vendorBooksList">${booksHtml}</div>
+      </div>
+    `;
+
+    // Image preview logic
+    let selectedImageData = null;
+    const fileInput = document.getElementById('bookImageFile');
+    const previewDiv = document.getElementById('imagePreviewArea');
+    if(fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if(file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => { selectedImageData = ev.target.result; previewDiv.innerHTML = `<img src="${selectedImageData}" style="width:100%; height:100%; object-fit:cover; border-radius:0.8rem;">`; };
+          reader.readAsDataURL(file);
+        } else { selectedImageData = null; previewDiv.innerHTML = ''; }
+      });
+    }
+
+    // Add book event
+    document.getElementById('addBookBtn')?.addEventListener('click', () => {
+      const title = document.getElementById('newBookTitle').value.trim();
+      const author = document.getElementById('newBookAuthor').value.trim();
+      const price = parseFloat(document.getElementById('newBookPrice').value);
+      const desc = document.getElementById('newBookDesc').value.trim();
+      if(!title || !author || isNaN(price) || price <= 0) { alert("Please provide title, author and valid price."); return; }
+      const newBook = {
+        id: nextBookId++,
+        title, author, price,
+        description: desc || "No description",
+        sellerId: user.id,
+        sellerName: user.username,
+        imageDataURL: selectedImageData || ""
+      };
+      allBooks.push(newBook);
+      user.myBooks.push(newBook.id);
+      saveToLocalStorage();
+      refreshUI();
+      alert(`✅ "${title}" listed successfully! Now visible to all buyers.`);
+      // reset form
+      selectedImageData = null;
+      if(previewDiv) previewDiv.innerHTML = '';
+      if(fileInput) fileInput.value = '';
+      document.getElementById('newBookTitle').value = '';
+      document.getElementById('newBookAuthor').value = '';
+      document.getElementById('newBookPrice').value = '';
+      document.getElementById('newBookDesc').value = '';
+    });
+
+    // delete book
+    document.querySelectorAll('.delete-book-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const bookId = parseInt(btn.getAttribute('data-book-id'));
+        const index = allBooks.findIndex(b => b.id === bookId);
+        if(index !== -1) {
+          allBooks.splice(index, 1);
+          if(user.myBooks) user.myBooks = user.myBooks.filter(id => id !== bookId);
+          saveToLocalStorage();
+          refreshUI();
+        }
+      });
+    });
+  }
+
+  // ========== TAB CONTROL + VENDOR RESTRICTION ==========
+  function initTabs() {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const browseDiv = document.getElementById('browseTab');
+    const sellDiv = document.getElementById('sellTab');
+    function switchTab(tabId) {
+      browseDiv.classList.remove('active-tab');
+      sellDiv.classList.remove('active-tab');
+      if(tabId === 'browseTab') browseDiv.classList.add('active-tab');
+      else sellDiv.classList.add('active-tab');
+      tabs.forEach(btn => {
+        if(btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      if(tabId === 'sellTab') renderSellerDashboard();
+      else renderBooksGrid();
+    }
+    tabs.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tabId = btn.getAttribute('data-tab');
+        if(tabId === 'sellTab') {
+          const user = getCurrentUser();
+          if(!user || !user.isVendor) {
+            alert("🔐 Only registered book shop owners can access the dashboard and post their books.\nPlease login with your shop account.");
+            showAuthModal('login');
+            return;
+          }
+        }
+        switchTab(tabId);
+      });
+    });
+    // default browse
+    switchTab('browseTab');
+  }
+
+  function initNav() {
+    document.getElementById('homeNavBtn')?.addEventListener('click', () => document.querySelector('.tab-btn[data-tab="browseTab"]').click());
+    document.getElementById('vendorDashboardNavBtn')?.addEventListener('click', () => {
+      const user = getCurrentUser();
+      if(!user || !user.isVendor) { alert("Owner access only. Please login as a book shop owner."); showAuthModal('login'); }
+      else document.querySelector('.tab-btn[data-tab="sellTab"]').click();
+    });
+  }
+
+  function refreshUI() {
+    renderBooksGrid();
+    renderAuthSection();
+    renderSellerDashboard();
+  }
+
+  // ========== INIT ==========
+  loadFromLocalStorage();
+  refreshUI();
+  initTabs();
+  initNav();
+</script>
+</body>
+</html>
